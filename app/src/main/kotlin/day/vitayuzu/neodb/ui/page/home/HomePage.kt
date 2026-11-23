@@ -50,7 +50,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import day.vitayuzu.neodb.ui.component.EntryTypeText
 import day.vitayuzu.neodb.ui.component.PreviewContainer
-import day.vitayuzu.neodb.ui.component.SharedSearchFab
 import day.vitayuzu.neodb.ui.component.StatusBarProtection
 import day.vitayuzu.neodb.ui.model.Entry
 import day.vitayuzu.neodb.util.AppNavigator
@@ -88,7 +87,6 @@ fun HomeContent(
     Box(modifier = modifier) {
         Scaffold(
             bottomBar = sharedBottomBar,
-            floatingActionButton = { SharedSearchFab() },
         ) { padding ->
             PullToRefreshBox(
                 state = pullToRefreshState,
