@@ -27,7 +27,7 @@ fun Modifier.sharedBoundsTransition(
     exit: ExitTransition = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
 ) = with(LocalSharedTransitionScope.current?.sharedTransitionScope) {
     if (this == null) {
-        Modifier
+        this@sharedBoundsTransition
     } else {
         this@sharedBoundsTransition.sharedBounds(
             rememberSharedContentState(key),
@@ -42,14 +42,14 @@ fun Modifier.sharedBoundsTransition(
 @Composable
 fun Modifier.sharedElementTransition(
     key: Any,
-    animatedVisibilityScope: AnimatedVisibilityScope = LocalNavAnimatedContentScope.current,
+    animatedVisibilityScope: AnimatedVisibilityScope? = null,
 ) = with(LocalSharedTransitionScope.current?.sharedTransitionScope) {
     if (this == null) {
-        Modifier
+        this@sharedElementTransition
     } else {
         this@sharedElementTransition.sharedElement(
             rememberSharedContentState(key),
-            animatedVisibilityScope,
+            animatedVisibilityScope ?: LocalNavAnimatedContentScope.current,
         )
     }
 }

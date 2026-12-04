@@ -65,14 +65,6 @@ android {
             applicationIdSuffix = ".debug"
             manifestPlaceholders["app_name"] = "NeoDB You Debug"
         }
-        // Release build without R8 and lint for faster build time.
-        register("fastRelease") {
-            initWith(getByName("release"))
-            isMinifyEnabled = false
-            //noinspection NotShrinkingResources
-            isShrinkResources = false
-            lint.checkReleaseBuilds = false
-        }
     }
 
     packaging {
@@ -102,6 +94,10 @@ android {
     }
 }
 
+aboutLibraries {
+    offlineMode = gradle.startParameter.isOffline
+}
+
 dependencies {
     // Android
     implementation(libs.androidx.core.ktx)
@@ -113,7 +109,8 @@ dependencies {
     implementation(composeBom)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icon.core)
-    implementation(libs.androidx.ui.tooling)
+    implementation(libs.androidx.ui.tooling.preview)
+    debugImplementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
