@@ -99,4 +99,19 @@
     <string name="common_clear_filters">清除筛选</string>
     <string name="cd_back">返回</string>
     <string name="cd_clear">清除</string>
+    <string name="library_items_count">共 %1$d 条</string>
+    <string name="library_sort_recent">按时间</string>
+    <string name="library_sort_rating">按评分</string>
+    <string name="library_sort_title">按标题</string>
+    <string name="library_view_grid_cd">切换为海报墙视图</string>
+    <string name="library_view_list_cd">切换为列表视图</string>
+    <string name="library_sort_cd">排序方式</string>
+    <string name="library_empty_filtered_title">没有符合条件的条目</string>
+    <string name="library_empty_filtered_desc">尝试清除分类筛选以查看该状态下的全部记录。</string>
+    <string name="library_empty_shelf_title">这里还没有记录</string>
+    <string name="library_empty_shelf_desc">去首页看看热门内容，或通过搜索添加你的第一条记录。</string>
+    <string name="library_empty_explore_cta">去搜索发现</string>
+    <string name="library_heatmap_toggle_cd">展开或折叠年度热力图</string>
+    <string name="library_heatmap_day_summary">%1$s · %2$d 条记录</string>
+    <string name="library_heatmap_hint">点击彩色方格查看当日记录，点击图例可高亮对应品类</string>
 </resources>
