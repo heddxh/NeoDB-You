@@ -42,12 +42,14 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import day.vitayuzu.neodb.ui.component.EntryTypeText
+import day.vitayuzu.neodb.ui.component.PreviewContainer
 import day.vitayuzu.neodb.ui.component.SharedSearchFab
 import day.vitayuzu.neodb.ui.component.StatusBarProtection
 import day.vitayuzu.neodb.ui.model.Entry
@@ -56,7 +58,6 @@ import day.vitayuzu.neodb.util.EntryType
 import day.vitayuzu.neodb.util.LocalNavigator
 import day.vitayuzu.neodb.util.sharedBoundsTransition
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
@@ -65,46 +66,63 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    HomeContent(
+        uiState = uiState,
+        modifier = modifier,
+        onRefresh = viewModel::updateTrending,
+        sharedBottomBar = sharedBottomBar,
+    )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun HomeContent(
+    uiState: HomeUiState,
+    modifier: Modifier = Modifier,
+    onRefresh: () -> Unit = {},
+    sharedBottomBar: @Composable () -> Unit = {},
+) {
     val scrollState = rememberScrollState()
     val pullToRefreshState = rememberPullToRefreshState()
 
-    Scaffold(
-        modifier = modifier,
-        bottomBar = sharedBottomBar,
-        floatingActionButton = { SharedSearchFab() },
-    ) { padding ->
-        PullToRefreshBox(
-            state = pullToRefreshState,
-            isRefreshing = uiState.isLoading,
-            onRefresh = { viewModel.updateTrending() },
-            indicator = {
-                PullToRefreshDefaults.LoadingIndicator(
-                    modifier = Modifier.align(Alignment.TopCenter),
-                    state = pullToRefreshState,
-                    isRefreshing = uiState.isLoading,
-                )
-            },
-            modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(),
-        ) {
-            // PullToRefresh relies on child scroll event to detect scroll gestures,
-            // so make sure child composable has enough height.
-            Box(Modifier.fillMaxSize().verticalScroll(scrollState)) {
-                AnimatedVisibility(
-                    visible = !uiState.isLoading,
-                    enter = fadeIn(),
-                    exit = fadeOut(),
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.Top)) {
-                        uiState.data.forEach { [type, data] ->
-                            TrendingSection(data, type)
+    Box(modifier = modifier) {
+        Scaffold(
+            bottomBar = sharedBottomBar,
+            floatingActionButton = { SharedSearchFab() },
+        ) { padding ->
+            PullToRefreshBox(
+                state = pullToRefreshState,
+                isRefreshing = uiState.isLoading,
+                onRefresh = onRefresh,
+                indicator = {
+                    PullToRefreshDefaults.LoadingIndicator(
+                        modifier = Modifier.align(Alignment.TopCenter),
+                        state = pullToRefreshState,
+                        isRefreshing = uiState.isLoading,
+                    )
+                },
+                modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(),
+            ) {
+                // PullToRefresh relies on child scroll event to detect scroll gestures,
+                // so make sure child composable has enough height.
+                Box(Modifier.fillMaxSize().verticalScroll(scrollState)) {
+                    AnimatedVisibility(
+                        visible = !uiState.isLoading,
+                        enter = fadeIn(),
+                        exit = fadeOut(),
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.Top)) {
+                            uiState.data.forEach { [type, data] ->
+                                TrendingSection(data, type)
+                            }
                         }
                     }
                 }
             }
         }
-    }
 
-    StatusBarProtection(scrollState)
+        StatusBarProtection(scrollState)
+    }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -182,11 +200,32 @@ private fun PreviewTrendingSection() {
     val data = buildList {
         repeat(10) { add(Entry.TEST) }
     }
-    val type = EntryType.movie
-    TrendingSection(
-        entries = data,
-        type = type,
-    )
+    PreviewContainer {
+        TrendingSection(
+            entries = data,
+            type = EntryType.movie,
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun PreviewHomeContent() {
+    val sampleEntries = List(5) { index ->
+        Entry.TEST.copy(uuid = "sample-$index")
+    }
+    PreviewContainer {
+        HomeContent(
+            uiState = HomeUiState(
+                data = mapOf(
+                    EntryType.book to sampleEntries,
+                    EntryType.movie to sampleEntries,
+                    EntryType.game to sampleEntries,
+                ),
+            ),
+            sharedBottomBar = { LocalNavigator.current.bottomBarContent() },
+        )
+    }
 }
 
 /**

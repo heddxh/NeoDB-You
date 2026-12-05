@@ -11,7 +11,16 @@ Coil 3 / Coroutines & Flow / DataStore。单模块项目（只有 `:app`，无�
 构建、SDK 管理、设备交互、Compose 预览和 Android 文档查询，加载官方
 skill：`.agents/skills/android-cli/SKILL.md`。这里只补充项目特有事项。
 
-简单更改或 UI 迭代不需要构建验证；大型更改和重构需要构建确认正确性。
+简单更改或 UI 迭代不需要全量打包；需要验证时按以下**最快闭环**选择命令（本地已有依赖缓存时一律加
+`--offline`，避免沙盒断网重试和 AboutLibraries 远端请求耗时；在新建 Git worktree 中若缺少
+`local.properties`，先用 `android info sdk` 获取路径并写入 `sdk.dir=<path>`）：
+
+| 改动类型 | 首选验证方式 |
+| :--- | :--- |
+| `strings.xml` / XML 资源 | `./gradlew :app:processDebugResources --offline` |
+| Kotlin / Hilt (KSP) / Ktorfit / Schema | `./gradlew :app:compileDebugKotlin --offline` |
+| Compose 组件与页面布局 | `compose-preview` sidecar（优先查组件树 JSON，按需看 PNG） |
+| 导航、转场或系统级交互 | `android run` 部署 + `android layout` 检查 UI 树 |
 
 - 设备验证前在本机 runner 运行 `adb devices -l`。有可用真机就必须用真机，除非用户明确指定模拟器；
 - 在 Orb 中默认不执行设备验证，如果明确要求，仅当本地runner存在时尝试。
@@ -40,6 +49,8 @@ skill：`.agents/skills/android-cli/SKILL.md`。这里只补充项目特有事�
 - `EntryType`、`ShelfType` 枚举值用小写命名（如 `book`），因为直接拼进 API 路径。
 - 数据流向：`data/schema/`（`@Serializable` API 响应）→ Repository（返回 `Flow`，用 `.log()` 扩展记日志）→
   `ui/model/`（UI 层模型）。
+- Compose 页面与预览：页面外层保留 `hiltViewModel()`，主体 UI 抽为无状态 `XxxContent(uiState, ...)`；
+  编写 `@Preview` 时统一用 `PreviewContainer` 包裹（内置主题、`LocalNavigator` 与 Coil 离线占位图）。
 
 ## i18n
 
