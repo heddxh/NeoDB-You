@@ -1,16 +1,23 @@
 package day.vitayuzu.neodb.ui.theme
 
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import kotlin.math.roundToInt
 
 /**
@@ -51,3 +58,23 @@ fun sharedXAxisTransition(direction: MotionHorizontallyDirection): ContentTransf
 }
 
 enum class MotionHorizontallyDirection { Forward, Backward }
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun horizontalRevealEnter(
+    expandFrom: Alignment.Horizontal = Alignment.Start,
+): EnterTransition = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()) +
+    expandHorizontally(
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        expandFrom = expandFrom,
+    )
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun horizontalRevealExit(
+    shrinkTowards: Alignment.Horizontal = Alignment.Start,
+): ExitTransition = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
+    shrinkHorizontally(
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        shrinkTowards = shrinkTowards,
+    )
