@@ -16,12 +16,13 @@ import day.vitayuzu.neodb.ui.model.Mark
 import day.vitayuzu.neodb.ui.model.Post
 import day.vitayuzu.neodb.ui.model.toDetail
 import day.vitayuzu.neodb.util.EntryType
+import day.vitayuzu.neodb.util.ShelfType
 import day.vitayuzu.neodb.util.buildInstanceUri
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.onEmpty
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -74,6 +75,7 @@ class DetailViewModel @AssistedInject constructor(
                     .onEmpty {
                         uiState.update { it.copy(mark = null) }
                     }.collect { markSchema ->
+                        repo.setShelfMark(uuid, ShelfType.valueOf(markSchema.shelfType))
                         uiState.update {
                             it.copy(
                                 mark = Mark(
@@ -128,7 +130,9 @@ class DetailViewModel @AssistedInject constructor(
 
     fun postMark(data: MarkInSchema) {
         viewModelScope.launch {
-            repo.postMark(uuid, data).collect()
+            if (repo.postMark(uuid, data).firstOrNull() != null) {
+                repo.setShelfMark(uuid, data.shelfType)
+            }
             refreshUserMark()
         }
     }
@@ -136,7 +140,9 @@ class DetailViewModel @AssistedInject constructor(
     fun deleteMark() {
         uiState.update { it.copy(isLoadingMark = true) }
         viewModelScope.launch {
-            repo.deleteMark(uuid).collect()
+            if (repo.deleteMark(uuid).firstOrNull() != null) {
+                repo.setShelfMark(uuid, null)
+            }
             refreshUserMark()
         }
     }
