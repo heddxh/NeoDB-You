@@ -88,4 +88,15 @@
     <string name="quick_wishlist_failed">标记操作失败</string>
     <string name="quick_wishlist_already_marked">已在你的「%1$s」书架中</string>
     <string name="common_undo">撤销</string>
+    <string name="search_link_import_title">粘贴外部链接直达条目</string>
+    <string name="search_link_import_desc">支持直接粘贴豆瓣、IMDb、Steam、Goodreads、Bangumi、Spotify 等外部链接进行检索或导入。</string>
+    <string name="search_paste_link">粘贴剪贴板链接</string>
+    <string name="search_clipboard_empty">剪贴板为空</string>
+    <string name="search_empty_title">未找到相关条目</string>
+    <string name="search_empty_desc">试试换个关键词，或直接粘贴外部条目链接。</string>
+    <string name="search_reset">重置搜索</string>
+    <string name="search_filtered_empty">当前筛选分类下暂无结果</string>
+    <string name="common_clear_filters">清除筛选</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_clear">清除</string>
 </resources>
