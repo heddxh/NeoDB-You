@@ -61,7 +61,6 @@ import day.vitayuzu.neodb.util.sharedBoundsTransition
 fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
-    sharedBottomBar: @Composable () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -69,7 +68,6 @@ fun HomeScreen(
         uiState = uiState,
         modifier = modifier,
         onRefresh = viewModel::updateTrending,
-        sharedBottomBar = sharedBottomBar,
     )
 }
 
@@ -79,15 +77,12 @@ fun HomeContent(
     uiState: HomeUiState,
     modifier: Modifier = Modifier,
     onRefresh: () -> Unit = {},
-    sharedBottomBar: @Composable () -> Unit = {},
 ) {
     val scrollState = rememberScrollState()
     val pullToRefreshState = rememberPullToRefreshState()
 
     Box(modifier = modifier) {
-        Scaffold(
-            bottomBar = sharedBottomBar,
-        ) { padding ->
+        Scaffold { padding ->
             PullToRefreshBox(
                 state = pullToRefreshState,
                 isRefreshing = uiState.isLoading,
@@ -221,7 +216,6 @@ private fun PreviewHomeContent() {
                     EntryType.game to sampleEntries,
                 ),
             ),
-            sharedBottomBar = { LocalNavigator.current.bottomBarContent() },
         )
     }
 }

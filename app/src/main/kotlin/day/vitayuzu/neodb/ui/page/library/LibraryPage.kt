@@ -43,13 +43,11 @@ import kotlinx.collections.immutable.toImmutableList
 fun LibraryPage(
     modifier: Modifier = Modifier,
     viewModel: LibraryViewModel = hiltViewModel(),
-    bottomBar: @Composable () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = modifier,
-        bottomBar = bottomBar,
     ) {
         PullToRefreshBox(
             isRefreshing = uiState.isLoading,

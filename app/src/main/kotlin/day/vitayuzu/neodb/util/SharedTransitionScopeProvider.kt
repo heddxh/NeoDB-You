@@ -25,13 +25,14 @@ fun Modifier.sharedBoundsTransition(
     key: Any,
     enter: EnterTransition = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
     exit: ExitTransition = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
+    animatedVisibilityScope: AnimatedVisibilityScope? = null,
 ) = with(LocalSharedTransitionScope.current?.sharedTransitionScope) {
     if (this == null) {
         this@sharedBoundsTransition
     } else {
         this@sharedBoundsTransition.sharedBounds(
             rememberSharedContentState(key),
-            LocalNavAnimatedContentScope.current,
+            animatedVisibilityScope ?: LocalNavAnimatedContentScope.current,
             enter = enter,
             exit = exit,
         )
