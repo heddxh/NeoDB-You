@@ -102,5 +102,19 @@
     <string name="common_clear_filters">Clear filters</string>
     <string name="cd_back">Back</string>
     <string name="cd_clear">Clear</string>
+    <string name="library_items_count">%1$d items</string>
+    <string name="library_sort_recent">Recent</string>
+    <string name="library_sort_rating">Rating</string>
+    <string name="library_sort_title">Title</string>
+    <string name="library_view_grid_cd">Switch to poster grid</string>
+    <string name="library_view_list_cd">Switch to list view</string>
+    <string name="library_sort_cd">Sort items</string>
+    <string name="library_empty_filtered_title">No matching items</string>
     <string name="library_empty_filtered_desc">Try clearing category filters to see all items on this shelf.</string>
+    <string name="library_empty_shelf_title">Nothing here yet</string>
+    <string name="library_empty_shelf_desc">Explore trending items or search by name and URL to start tracking.</string>
+    <string name="library_empty_explore_cta">Search &amp; Explore</string>
+    <string name="library_heatmap_toggle_cd">Toggle activity heatmap</string>
+    <string name="library_heatmap_day_summary">%1$s · %2$d items</string>
+    <string name="library_heatmap_hint">Tap a colored day to inspect, or tap a category to highlight</string>
 </resources>
