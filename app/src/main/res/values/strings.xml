@@ -81,6 +81,10 @@
     <string name="cd_search">Search</string>
     <string name="expand_text">Show more</string>
     <string name="collapse_text">Show less</string>
+    <string name="home_subtitle_trending">Trending on NeoDB</string>
+    <string name="home_filter_all">All</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_hero_badge">Featured</string>
     <string name="quick_wishlist_cd">Add to Wishlist</string>
     <string name="quick_wishlist_added">Added \"%1$s\" to Wishlist</string>
     <string name="quick_wishlist_undone">Removed from Wishlist</string>
