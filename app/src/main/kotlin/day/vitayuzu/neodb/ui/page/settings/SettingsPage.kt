@@ -72,6 +72,7 @@ import day.vitayuzu.neodb.OauthActivity
 import day.vitayuzu.neodb.R
 import day.vitayuzu.neodb.data.AppSettings
 import day.vitayuzu.neodb.data.ContentLanguageSource
+import day.vitayuzu.neodb.ui.component.FloatingDockBottomPadding
 import day.vitayuzu.neodb.ui.theme.AppShapeDefaults
 import day.vitayuzu.neodb.ui.theme.NeoDBYouTheme
 import day.vitayuzu.neodb.util.AppNavigator
@@ -83,7 +84,6 @@ import day.vitayuzu.neodb.util.ShelfType
 fun SettingsPage(
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
-    bottomBar: @Composable () -> Unit,
 ) {
     val accountState by viewModel.accountState.collectAsStateWithLifecycle()
     val settingsState by viewModel.settingsState.collectAsStateWithLifecycle()
@@ -91,7 +91,7 @@ fun SettingsPage(
 
     val isRefreshing by viewModel.refreshing.collectAsStateWithLifecycle()
 
-    Scaffold(modifier, bottomBar = bottomBar) { paddingValues ->
+    Scaffold(modifier) { paddingValues ->
         PullToRefreshBox(
             isRefreshing = isRefreshing,
             onRefresh = viewModel::refresh,
@@ -138,6 +138,7 @@ fun SettingsPage(
                     onClearAuthData = viewModel::logout,
                     onToggleVerboseLog = viewModel::onToggleVerboseLog,
                 )
+                Spacer(Modifier.height(FloatingDockBottomPadding))
             }
         }
     }
