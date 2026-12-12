@@ -73,7 +73,7 @@ class NeoDBRepository @Inject constructor(
 
     // Concurrently fetch all shelves
     @OptIn(ExperimentalCoroutinesApi::class)
-    val userShelf = flowOf(*ShelfType.entries.toTypedArray())
+    private val userShelf = flowOf(*ShelfType.entries.toTypedArray())
         .flatMapMerge {
             fetchMyShelfByShelfType(it)
         }
