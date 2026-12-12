@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import day.vitayuzu.neodb.ui.model.Mark
 import day.vitayuzu.neodb.ui.theme.NeoDBYouTheme
+import day.vitayuzu.neodb.ui.theme.statusColor
 import day.vitayuzu.neodb.ui.theme.statusColorPair
 import day.vitayuzu.neodb.util.ShelfType
 
@@ -184,6 +185,7 @@ fun ShelfTypeLabel(
     compact: Boolean = false,
 ) {
     val pair = MaterialTheme.colorScheme.statusColorPair(shelfType)
+    val dotColor = MaterialTheme.colorScheme.statusColor(shelfType)
 
     Surface(
         modifier = modifier,
@@ -203,7 +205,7 @@ fun ShelfTypeLabel(
                 modifier = Modifier
                     .size(6.dp)
                     .clip(CircleShape)
-                    .background(pair.dot),
+                    .background(dotColor),
             )
             Text(
                 text = stringResource(shelfType.toR()),

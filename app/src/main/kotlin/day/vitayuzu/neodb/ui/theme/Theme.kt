@@ -23,7 +23,6 @@ import day.vitayuzu.neodb.util.ShelfType
 data class ColorPair(
     val container: Color,
     val onContainer: Color,
-    val dot: Color,
 )
 
 private val DarkColorScheme =
@@ -108,51 +107,51 @@ fun ColorScheme.kindColorPair(kind: EntryType): ColorPair {
     val dark = isDark
     return when (kind) {
         EntryType.book -> if (dark) {
-            ColorPair(BookContainerDark, BookOnContainerDark, BookColor)
+            ColorPair(BookContainerDark, BookOnContainerDark)
         } else {
-            ColorPair(BookContainerLight, BookOnContainerLight, BookColor)
+            ColorPair(BookContainerLight, BookOnContainerLight)
         }
 
         EntryType.game -> if (dark) {
-            ColorPair(GameContainerDark, GameOnContainerDark, GameColor)
+            ColorPair(GameContainerDark, GameOnContainerDark)
         } else {
-            ColorPair(GameContainerLight, GameOnContainerLight, GameColor)
+            ColorPair(GameContainerLight, GameOnContainerLight)
         }
 
         EntryType.movie -> if (dark) {
-            ColorPair(MovieContainerDark, MovieOnContainerDark, MovieColor)
+            ColorPair(MovieContainerDark, MovieOnContainerDark)
         } else {
-            ColorPair(MovieContainerLight, MovieOnContainerLight, MovieColor)
+            ColorPair(MovieContainerLight, MovieOnContainerLight)
         }
 
         EntryType.music -> if (dark) {
-            ColorPair(MusicContainerDark, MusicOnContainerDark, MusicColor)
+            ColorPair(MusicContainerDark, MusicOnContainerDark)
         } else {
-            ColorPair(MusicContainerLight, MusicOnContainerLight, MusicColor)
+            ColorPair(MusicContainerLight, MusicOnContainerLight)
         }
 
         EntryType.performance -> if (dark) {
-            ColorPair(PerformanceContainerDark, PerformanceOnContainerDark, PerformanceColor)
+            ColorPair(PerformanceContainerDark, PerformanceOnContainerDark)
         } else {
-            ColorPair(PerformanceContainerLight, PerformanceOnContainerLight, PerformanceColor)
+            ColorPair(PerformanceContainerLight, PerformanceOnContainerLight)
         }
 
         EntryType.tv -> if (dark) {
-            ColorPair(TVContainerDark, TVOnContainerDark, TVColor)
+            ColorPair(TVContainerDark, TVOnContainerDark)
         } else {
-            ColorPair(TVContainerLight, TVOnContainerLight, TVColor)
+            ColorPair(TVContainerLight, TVOnContainerLight)
         }
 
         EntryType.podcast -> if (dark) {
-            ColorPair(PodcastContainerDark, PodcastOnContainerDark, PodcastColor)
+            ColorPair(PodcastContainerDark, PodcastOnContainerDark)
         } else {
-            ColorPair(PodcastContainerLight, PodcastOnContainerLight, PodcastColor)
+            ColorPair(PodcastContainerLight, PodcastOnContainerLight)
         }
 
         EntryType.default -> if (dark) {
-            ColorPair(OtherContainerDark, OtherOnContainerDark, OtherColor)
+            ColorPair(OtherContainerDark, OtherOnContainerDark)
         } else {
-            ColorPair(OtherContainerLight, OtherOnContainerLight, OtherColor)
+            ColorPair(OtherContainerLight, OtherOnContainerLight)
         }
     }
 }
@@ -166,33 +165,11 @@ fun ColorScheme.statusColor(shelfType: ShelfType): Color = when (shelfType) {
 }
 
 @Composable
-fun ColorScheme.statusColorPair(shelfType: ShelfType): ColorPair {
-    val dark = isDark
-    return when (shelfType) {
-        ShelfType.wishlist -> if (dark) {
-            ColorPair(PerformanceContainerDark, PerformanceOnContainerDark, PerformanceColor)
-        } else {
-            ColorPair(PerformanceContainerLight, PerformanceOnContainerLight, PerformanceColor)
-        }
-
-        ShelfType.progress -> if (dark) {
-            ColorPair(PodcastContainerDark, PodcastOnContainerDark, PodcastColor)
-        } else {
-            ColorPair(PodcastContainerLight, PodcastOnContainerLight, PodcastColor)
-        }
-
-        ShelfType.complete -> if (dark) {
-            ColorPair(MusicContainerDark, MusicOnContainerDark, MusicColor)
-        } else {
-            ColorPair(MusicContainerLight, MusicOnContainerLight, MusicColor)
-        }
-
-        ShelfType.dropped -> if (dark) {
-            ColorPair(GameContainerDark, GameOnContainerDark, GameColor)
-        } else {
-            ColorPair(GameContainerLight, GameOnContainerLight, GameColor)
-        }
-    }
+fun ColorScheme.statusColorPair(shelfType: ShelfType): ColorPair = when (shelfType) {
+    ShelfType.wishlist -> kindColorPair(EntryType.performance)
+    ShelfType.progress -> kindColorPair(EntryType.podcast)
+    ShelfType.complete -> kindColorPair(EntryType.music)
+    ShelfType.dropped -> kindColorPair(EntryType.game)
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
