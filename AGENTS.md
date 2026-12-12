@@ -23,6 +23,7 @@ skill：`.agents/skills/android-cli/SKILL.md`。这里只补充项目特有事�
 | 导航、转场或系统级交互 | `android run` 部署 + `android layout` 检查 UI 树 |
 
 - 设备验证前在本机 runner 运行 `adb devices -l`。有可用真机就必须用真机，除非用户明确指定模拟器；
+- 连接真机的 `adb` 以及 `android run / layout / screen` 需要访问宿主 `adb` daemon（`tcp:5037`），直接以非沙箱模式执行即可。
 - 在 Orb 中默认不执行设备验证，如果明确要求，仅当本地runner存在时尝试。
 - Debug applicationId 后缀为 `.debug`，可与正式版共存；Release 无 `keystore.properties` 时产出
   未签名 APK。
@@ -30,18 +31,8 @@ skill：`.agents/skills/android-cli/SKILL.md`。这里只补充项目特有事�
 - Ktlint **未接入 Gradle**：格式规则全在 `.editorconfig`（含 compose-rules 配置），`./gradlew lint`
   不检查格式。
 
-## orb 环境
-
-- 初始化保存在 Amp 项目 `yuzu/NeoDB-You` 的 Pre-setup Script，不另设 `.agents/setup`。
-- 查看云端初始化脚本：`amp projects get yuzu/NeoDB-You --json | jq -r '.preSetupScript'`。
-- 本机保留现有 `local.properties` 和签名配置；截图、预览和报告放在 `.amp/in/artifacts/`。
-
 ## 必须遵守的约定
 
-- 格式以 `.editorconfig` 为准，另遵守 [compose-rules](https://mrmans0n.github.io/compose-rules/)
-  。无通配符导入，行宽 100，缩进 4 空格。
-- **不要修复纯格式类的 lint/IDE 诊断**（换行位置、链式调用格式等）：按上述风格正常书写即可，
-  剩下的格式问题由我自己处理，不要为此做专门修复编辑。
 - ViewModel 状态用 `MutableStateFlow`（不用 `MutableState`），并使用 Kotlin explicit backing fields：
   `val uiState: StateFlow<T>` 声明 + `field = MutableStateFlow(...)`。
 - 导航：路由定义在 `util/AppNavigator.kt`（`sealed interface AppDestination`），跳转用
@@ -67,7 +58,6 @@ skill：`.agents/skills/android-cli/SKILL.md`。这里只补充项目特有事�
   `fix/xxx`、`refactor/xxx`、`chore/xxx`。
 - Conventional Commits，原子提交：重构与功能分开，schema 更改单独提交，UI 与业务逻辑分开；strings.xml
   可随相关代码一起提交。
-- 完成后等待我确认，再合并到 `main`。
 
 ## 其他
 
