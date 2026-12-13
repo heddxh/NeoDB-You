@@ -81,4 +81,10 @@
     <string name="cd_search">Search</string>
     <string name="expand_text">Show more</string>
     <string name="collapse_text">Show less</string>
+    <string name="quick_wishlist_cd">Add to Wishlist</string>
+    <string name="quick_wishlist_added">Added \"%1$s\" to Wishlist</string>
+    <string name="quick_wishlist_undone">Removed from Wishlist</string>
+    <string name="quick_wishlist_failed">Failed to update mark</string>
+    <string name="quick_wishlist_already_marked">Already on your %1$s shelf</string>
+    <string name="common_undo">Undo</string>
 </resources>
