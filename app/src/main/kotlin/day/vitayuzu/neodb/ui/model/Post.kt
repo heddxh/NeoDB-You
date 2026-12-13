@@ -1,5 +1,6 @@
 package day.vitayuzu.neodb.ui.model
 
+import android.text.Html
 import androidx.core.text.HtmlCompat
 import day.vitayuzu.neodb.data.schema.CommentRelatedItem
 import day.vitayuzu.neodb.data.schema.PostSchema
@@ -23,12 +24,10 @@ data class Post(
         },
         date = Instant.parse(schema.createdAt), // TODO: find a way to display edit date
         content = schema.extNeoDB.relatedWith.find { it is CommentRelatedItem }?.let {
-            HtmlCompat
-                .fromHtml(
-                    (it as CommentRelatedItem).content,
-                    HtmlCompat.FROM_HTML_MODE_COMPACT,
-                ).toString()
-                .trim()
+            Html.fromHtml(
+                (it as CommentRelatedItem).content,
+                HtmlCompat.FROM_HTML_MODE_COMPACT,
+            ).toString().trim()
         } ?: "",
     )
 }

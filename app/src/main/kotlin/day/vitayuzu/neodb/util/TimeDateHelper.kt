@@ -6,6 +6,7 @@ import android.icu.text.RelativeDateTimeFormatter.RelativeUnit
 import android.icu.util.ULocale
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLocale
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.periodUntil
@@ -34,6 +35,6 @@ fun LocalDate.toReadableString(locale: Locale = Locale.getDefault()): String {
 
 @Composable
 fun LocalDate.toLocalizedReadableString(): String {
-    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0] ?: LocalLocale.current.platformLocale
     return toReadableString(locale)
 }
