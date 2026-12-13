@@ -94,6 +94,13 @@ fun DetailSchema.toDetail(): Detail {
         }
     }
 
+    val cleanedInfo = infoParts
+        .map { it.trim() }
+        .filter { it.isNotBlank() }
+        .distinct()
+        .joinToString(separator = " / ")
+        .ifBlank { null }
+
     return Detail(
         type = this.category,
         title = this.title,
@@ -101,6 +108,6 @@ fun DetailSchema.toDetail(): Detail {
         coverUrl = this.coverImageUrl,
         rating = this.rating,
         des = this.description,
-        info = infoParts.filter { it.isNotBlank() }.joinToString(separator = " / "),
+        info = cleanedInfo,
     )
 }
